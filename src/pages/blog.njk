@@ -46,11 +46,19 @@ permalink: 'archive/{% if pagination.pageNumber >=1 %}page-{{ pagination.pageNum
   }
 </style>
     {% include "partials/sponsor-snippet.njk" %}
-  <custom-masonry layout="50-50">
-		{% asyncEach item in pagination.items %}
-			{% include "partials/card-blog.njk" %}
-		{% endeach %}
-	</custom-masonry>
+  <is-land on:visible>
+    <custom-masonry data-rows="masonry" data-layout="50-50" class="grid">
+      {% for item in pagination.items %}
+        {% include "partials/card-blog.njk" %}
+      {% endfor %}
+      <template data-island="once">
+        <script src="/assets/scripts/components/custom-masonry.js" type="module"></script>
+      </template>
+    </custom-masonry>
+  </is-land>
+  {% css "local" %}
+    {% include "css/custom-card.css" %}
+  {% endcss %}
 
   <!-- set collection to paginate -->
   {% set collectionToPaginate = collections.posts %}

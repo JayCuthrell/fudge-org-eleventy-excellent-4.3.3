@@ -55,15 +55,17 @@ eleventyComputed:
       </header>
 
       {# We wrap your existing custom-masonry component around the posts for THIS specific tag #}
-      <custom-masonry layout="50-50">
-        {# Assign only the posts belonging to the current tag to your itemlist variable #}
-        {% set itemlist = collections[tag] %}
-        
-        {# Loop through this tag's posts (reversed so newest appear first) and render your card partial #}
-        {% for item in itemlist | reverse %}
-          {% include "partials/card-tag.njk" %}
-        {% endfor %}
-      </custom-masonry>
+      <is-land on:visible>
+        <custom-masonry data-rows="masonry" data-layout="50-50" class="grid">
+          {% set itemlist = collections[tag] %}
+          {% for item in itemlist | reverse %}
+            {% include "partials/card-tag.njk" %}
+          {% endfor %}
+          <template data-island="once">
+            <script src="/assets/scripts/components/custom-masonry.js" type="module"></script>
+          </template>
+        </custom-masonry>
+      </is-land>
 
       {# A quick jump-link to get back to the tag cloud at the top of the page #}
       <div style="margin-top: 1rem; text-align: right;">
@@ -76,3 +78,7 @@ eleventyComputed:
 
   {% endfor %}
 </div>
+
+{% css "local" %}
+  {% include "css/custom-card.css" %}
+{% endcss %}

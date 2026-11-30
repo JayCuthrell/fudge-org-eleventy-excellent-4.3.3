@@ -3,10 +3,9 @@
 		<!-- External CSS for local dev (refresh without page reload) -->
 		<link rel="stylesheet" href="{% getBundleFileUrl "css", "global" %}">
 		<link rel="stylesheet" href="{% getBundleFileUrl "css", "local" %}">
+		{% css "global" %}{% include "css/global.css" %}{% endcss %}
 	{%- else  %}
 		<!-- Inlined CSS (fastest site performance in production)  -->
-		<style>{% getBundle "css", "global" %}</style>
+		<style>{% include "css/global.css" %}</style>
 		<style>{% getBundle "css", "local" %}</style>
 	{%- endif %}
-
-	{% css "global" %}{% include "css/global.css" %}{% endcss %}

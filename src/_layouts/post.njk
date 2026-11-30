@@ -35,11 +35,12 @@ schema: BlogPosting
     {% include "partials/sponsor.njk" %}
 
   <hr class="divider" />
+    {%- set postNav = collections.postRelations[page.url] -%}
+    {%- set olderPost = postNav.olderPost if postNav else null -%}
+    {%- set newerPost = postNav.newerPost if postNav else null -%}
+    {%- set relatedPosts = postNav.relatedPosts if postNav else [] -%}
     <nav class="pagination" aria-label="Post navigation">
       <ul class="cluster" role="list">
-        {%- set olderPost = collections.allPosts | getNextCollectionItem(page) -%}
-        {%- set newerPost = collections.allPosts | getPreviousCollectionItem(page) -%}
-        
         {%- if olderPost -%}
           <li>
             <span>Previous:</span>
@@ -58,26 +59,11 @@ schema: BlogPosting
 
     {% include 'partials/edit-on.njk' %}
 
-  {% set relatedPosts = [] %}
-    {% for post in collections.allPosts %}
-      {% if post.url != page.url %}
-        {% set match = false %}
-        {% for tag in post.data.tags %}
-          {% if tags.includes(tag) and tag != "posts" %}
-            {% set match = true %}
-          {% endif %}
-        {% endfor %}
-        {% if match %}
-          {% set relatedPosts = (relatedPosts.push(post), relatedPosts) %}
-        {% endif %}
-      {% endif %}
-    {% endfor %}
-
     {% if relatedPosts.length > 0 %}
       <div class="prose flow margin-top-l-xl">
         <h2>Related Reading</h2>
         <ul>
-        {% for related in relatedPosts.slice(0, 6) %}
+        {% for related in relatedPosts %}
           <li><a href="{{ related.url }}">{{ related.data.title }}</a> - 
           {% set definedDate = related.date %}
           {% include "partials/date.njk" %}

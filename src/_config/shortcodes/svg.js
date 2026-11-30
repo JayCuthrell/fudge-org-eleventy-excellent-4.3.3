@@ -11,12 +11,19 @@
 import {optimize} from 'svgo';
 import {readFileSync} from 'node:fs';
 
-export const svgShortcode = async (svgName, ariaName = '', className = '', styleName = '') => {
-  const svgData = readFileSync(`./src/assets/svg/${svgName}.svg`, 'utf8');
+const svgCache = new Map();
 
-  const {data} = await optimize(svgData);
+export const clearSvgCache = () => svgCache.clear();
 
-  return data.replace(
+export const svgShortcode = (svgName, ariaName = '', className = '', styleName = '') => {
+  let optimizedSvg = svgCache.get(svgName);
+  if (!optimizedSvg) {
+    const svgData = readFileSync(`./src/assets/svg/${svgName}.svg`, 'utf8');
+    optimizedSvg = optimize(svgData).data;
+    svgCache.set(svgName, optimizedSvg);
+  }
+
+  return optimizedSvg.replace(
     /<svg(.*?)>/,
     `<svg$1 ${ariaName ? `aria-label="${ariaName}"` : 'aria-hidden="true"'} ${className ? `class="${className}"` : ''} ${styleName ? `style="${styleName}"` : ''} >`
   );

@@ -16,7 +16,7 @@
     "dev:11ty": "cross-env ELEVENTY_ENV=development eleventy --serve",
     "build:11ty": "cross-env ELEVENTY_ENV=production eleventy --quiet",
     "start": "npm run dev:11ty",
-    "build": "npm run build:11ty && pagefind --site dist"
+    "build": "cross-env ELEVENTY_ENV=production eleventy --quiet && pagefind --site dist"
   },
   "keywords": [],
   "repository": {
@@ -28,7 +28,6 @@
     "@11ty/eleventy-fetch": "^5.1.0",
     "@11ty/eleventy-img": "^6.0.4",
     "@11ty/eleventy-plugin-rss": "^2.0.4",
-    "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
     "@11ty/eleventy-plugin-webc": "^0.11.2",
     "@11ty/is-land": "^4.0.1",
     "lite-youtube-embed": "^0.3.3",
@@ -56,10 +55,8 @@
     "markdown-it-link-attributes": "^4.0.1",
     "markdown-it-mark": "^4.0.0",
     "markdown-it-prism": "^3.0.0",
-    "netlify-plugin-cache": "^1.0.3",
     "pagefind": "^1.4.0",
     "postcss": "^8.5.6",
-    "postcss-cli": "^11.0.1",
     "postcss-import": "^16.1.1",
     "postcss-import-ext-glob": "^2.1.1",
     "postcss-js": "^5.0.0",

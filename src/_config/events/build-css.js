@@ -8,16 +8,19 @@ import autoprefixer from 'autoprefixer';
 import cssnano from 'cssnano';
 import fg from 'fast-glob';
 
-const buildCss = async (inputPath, outputPaths) => {
+const buildCss = async (inputPath, outputPaths, {useTailwind = false} = {}) => {
   const inputContent = await fs.readFile(inputPath, 'utf-8');
+  const shouldRunTailwind = useTailwind || inputContent.includes('tailwindcss');
 
-  const result = await postcss([
+  const postcssPlugins = [
     postcssImportExtGlob,
     postcssImport,
-    tailwindcss,
+    ...(shouldRunTailwind ? [tailwindcss] : []),
     autoprefixer,
     cssnano
-  ]).process(inputContent, {from: inputPath});
+  ];
+
+  const result = await postcss(postcssPlugins).process(inputContent, {from: inputPath});
 
   for (const outputPath of outputPaths) {
     await fs.mkdir(path.dirname(outputPath), {recursive: true});
@@ -30,7 +33,11 @@ const buildCss = async (inputPath, outputPaths) => {
 export const buildAllCss = async () => {
   const tasks = [];
 
-  tasks.push(buildCss('src/assets/css/global/global.css', ['src/_includes/css/global.css']));
+  tasks.push(
+    buildCss('src/assets/css/global/global.css', ['src/_includes/css/global.css'], {
+      useTailwind: true
+    })
+  );
 
   const localCssFiles = await fg(['src/assets/css/local/**/*.css']);
   for (const inputPath of localCssFiles) {

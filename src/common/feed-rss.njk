@@ -13,7 +13,8 @@ excludeFromSitemap: true
     <language>{{ meta.lang or page.lang }}</language>
     <lastBuildDate>{{ collections.posts | getNewestCollectionItemDate | dateToRfc3339 }}</lastBuildDate>
     
-    {%- for post in collections.posts | reverse -%}
+    {%- set postslist = (collections.posts | reverse).slice(0, 25) -%}
+    {%- for post in postslist -%}
     {%- set absolutePostUrl = post.url | absoluteUrl(meta.url) -%}
     {%- set ogImage = meta.url ~ "/assets/og-images/" ~ (post.data.title | slugify) ~ "-preview.jpeg" -%}
     <item>

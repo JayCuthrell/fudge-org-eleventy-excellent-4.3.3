@@ -8,10 +8,10 @@ text: '#000000'
 contrastText: '#FFFFFF'
 siteUrl: 'fudge.org'
 pagination:
-  data: collections.allPosts
+  data: collections.postsMissingOgImage
   size: 1
   alias: post
-permalink: '/assets/og-images/{{ post.data.title | slugify }}-preview.svg'
+permalink: "{% if post %}/assets/og-images/{{ post.data.title | slugify }}-preview.svg{% else %}false{% endif %}"
 eleventyExcludeFromCollections: true
 ---
 <svg

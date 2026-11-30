@@ -33,13 +33,21 @@ eleventyComputed:
   </h1>
 </header>
 
-<custom-masonry layout="50-50">
-  {% set itemList = collections[tag] | reverse %}
-  {% for item in itemList %}
+<is-land on:visible>
+  <custom-masonry data-rows="masonry" data-layout="50-50" class="grid">
+    {% set itemList = collections[tag] | reverse %}
+    {% for item in itemList %}
+      {% include "partials/card-tag.njk" %}
+    {% endfor %}
+    <template data-island="once">
+      <script src="/assets/scripts/components/custom-masonry.js" type="module"></script>
+    </template>
+  </custom-masonry>
+</is-land>
 
-    {% include "partials/card-tag.njk" %}
-  {% endfor %}
-</custom-masonry>
+{% css "local" %}
+  {% include "css/custom-card.css" %}
+{% endcss %}
 
 <h2 class="text-step-2">{{ meta.blog.tagMore }}</h2>
 

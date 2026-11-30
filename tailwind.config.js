@@ -27,7 +27,11 @@ const lineHeight = tokensToTailwind(textLeadingTokens.items);
 const spacing = tokensToTailwind(clampGenerator(spacingTokens.items));
 
 export default {
-  content: ['./src/**/*.{html,js,md,njk,liquid,webc}'],
+  content: [
+    './src/**/*.{html,js,njk,liquid,webc}',
+    './src/pages/**/*.md',
+    './src/common/**/*.md'
+  ],
   presets: [],
   theme: {
     screens: {

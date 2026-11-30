@@ -21,8 +21,8 @@ export const imageShortcode = async (
   sizes = 'auto',
   formats = ['webp', 'jpeg']
 ) => {
-  // Prepend "./src" if not present
-  if (!src.startsWith('./src')) {
+  // Prepend "./src" if not present and not a remote URL
+  if (!src.startsWith('./src') && !/^https?:\/\//.test(src)) {
     src = `./src${src}`;
   }
 
@@ -31,6 +31,9 @@ export const imageShortcode = async (
     formats: [...formats],
     urlPath: '/assets/images/',
     outputDir: './dist/assets/images/',
+    cacheOptions: {
+      duration: '*'
+    },
     filenameFormat: (id, src, width, format, options) => {
       const extension = path.extname(src);
       const name = path.basename(src, extension);
