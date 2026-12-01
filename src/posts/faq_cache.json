@@ -12794,5 +12794,33 @@
       "question": "What geographic and utility-driven challenges are AI data centers encountering near populated areas?",
       "answer": "Dense server clusters near population centers are encountering mounting community resistance over water utilization and local grid capacity limits."
     }
+  ],
+  "digest-2026-10-31.md": [
+    {
+      "question": "On which platforms was the 'What The Fudge' podcast announced as available in October 2026?",
+      "answer": "The 'What The Fudge' podcast was announced as available on Spotify and Amazon Music on October 12, 2026."
+    },
+    {
+      "question": "What primary inputs were used to add 48 new entrants to the Space Value Chain (SVC) Landscape?",
+      "answer": "The three primary inputs were Primary Regulatory and Procurement Filings, Launch Manifests and Telemetry, and Corporate Disclosure and M&A Activity."
+    },
+    {
+      "question": "What observations were made while testing Kimi K3.1 Pro on October 24?",
+      "answer": "The user noted getting the impression of spending $20 to do $10 worth of work plus $10 worth of re-work, along with an unexpected default insertion of Chinese characters."
+    }
+  ],
+  "digest-2026-11-30.md": [
+    {
+      "question": "Which new IP ranges were reported for GitHub webhooks in November?",
+      "answer": "The new GitHub webhook IP ranges mentioned are 9.234.106.48/28, 9.234.98.160/28, and 9.234.98.176/28."
+    },
+    {
+      "question": "What Gmail search string is recommended for finding calendar invitations?",
+      "answer": "The Gmail search string used to locate calendar invitations is: from:(-me) {has-words: invite.ics OR invite.vcs} has:attachment"
+    },
+    {
+      "question": "What performance improvements were achieved after using the Antigravity CLI (agy) for Eleventy builds?",
+      "answer": "Using the Antigravity CLI resulted in nearly 19x faster builds, dropping total build execution from 547.89s to 29.31s, reducing 11ty core build time from 492.20s to 22.19s, and completing full deployments in 40 seconds."
+    }
   ]
 }
