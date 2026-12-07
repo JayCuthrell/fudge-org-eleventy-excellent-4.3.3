@@ -3,6 +3,16 @@
   "link": "https://fudge.org",
   "items": [
     {
+      "title": "WTF 036: Post-Quantum Cryptography, Data Center Deals, and Capital Flows",
+      "link": "https://www.youtube.com/watch?v=BrZdWTU9FHs",
+      "pubDate": "Mon, 07 Dec 2026 02:55:44 -0000",
+      "guid": "BrZdWTU9FHs",
+      "description": "Episode Chapters & Referenced Links:\n\n00:00 - Post-Quantum Shifts and Frontier Security\n\ud83d\udd17 https://fudge.org/archive/wtf-036/#post-quantum-shifts-and-frontier-security\n\n06:37 - Field Report: Data Center Footprint and Silicon Supply\n\ud83d\udd17 https://fudge.org/archive/wtf-036/#field-report-data-center-footprint-and-silicon-supply\n\n10:15 - M&A Funding, and Capital Flows\n\ud83d\udd17 https://fudge.org/archive/wtf-036/#ma-funding-and-capital-flows",
+      "audio_url": "https://fudge.org/assets/audio/BrZdWTU9FHs.mp3",
+      "audio_size": 19435145,
+      "duration": 810
+    },
+    {
       "title": "WTF 35: Frontier Proofs, Agent Benchmarks, and Silicon Reallocation",
       "link": "https://www.youtube.com/watch?v=CplhHOL7G_4",
       "pubDate": "Mon, 30 Nov 2026 01:55:31 -0000",
