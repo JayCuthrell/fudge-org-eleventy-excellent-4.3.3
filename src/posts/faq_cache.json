@@ -12822,5 +12822,19 @@
       "question": "What performance improvements were achieved after using the Antigravity CLI (agy) for Eleventy builds?",
       "answer": "Using the Antigravity CLI resulted in nearly 19x faster builds, dropping total build execution from 547.89s to 29.31s, reducing 11ty core build time from 492.20s to 22.19s, and completing full deployments in 40 seconds."
     }
+  ],
+  "digest-2026-12-31.md": [
+    {
+      "question": "What specific guitar model and replacement pickups were installed in late December?",
+      "answer": "The guitar is a 1994 Fender 40th Anniversary American Standard Stratocaster. The replacement pickups installed are a Seymour Duncan SHR-1b Hot Rails in the bridge, a Seymour Duncan SVR-1n Vintage Rails in the middle, and a Seymour Duncan SL59-1 Little '59 in the neck."
+    },
+    {
+      "question": "What did the author mention about their experience with the xkcd comic strip 3338?",
+      "answer": "The author noted that they could relate to a large portion, but not all, of the panels due to generational, spatial, temporal challenges, and their own divergent work-related time investment."
+    },
+    {
+      "question": "Which WTF archive episodes were released in December?",
+      "answer": "The WTF archive episodes mentioned in December are WTF 036, WTF 037, WTF 38, and WTF 39."
+    }
   ]
 }
